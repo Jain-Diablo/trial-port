@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="About Jai Ambe Digital - Telecommunication and Digital Marketing Growth Partner">
+    <title>About Us - Jai Ambe Digital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent-blue: #0693e3;
+            --highlight-yellow: #fcb900;
+            --text-dark: #1b2530;
+            --text-muted: #5c6773;
+            --surface: #ffffff;
+            --bg-soft: #f5f8fc;
+            --line: #dfe6ef;
+            --shadow-soft: 0 16px 40px rgba(12, 24, 38, 0.1);
+            --shadow-lift: 0 24px 44px rgba(8, 36, 58, 0.16);
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --container: min(1140px, calc(100vw - 2rem));
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--text-dark);
+            background: #ffffff;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, p {
+            margin: 0;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            min-height: 52px;
+            padding: 0.8rem 1.6rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--accent-blue);
+            color: #ffffff;
+            box-shadow: 0 16px 28px rgba(6, 147, 227, 0.32);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 22px 34px rgba(6, 147, 227, 0.38);
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(7, 14, 24, 0.38);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            transition: box-shadow 0.25s ease, background-color 0.25s ease;
+        }
+
+        .site-header::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -1px;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(6, 147, 227, 0), rgba(6, 147, 227, 0.6), rgba(252, 185, 0, 0.55), rgba(6, 147, 227, 0));
+            opacity: 0.72;
+            pointer-events: none;
+        }
+
+        .site-header.scrolled {
+            background: rgba(7, 14, 24, 0.66);
+            box-shadow: 0 14px 34px rgba(7, 18, 31, 0.34);
+        }
+
+        .nav-shell {
+            width: min(1160px, calc(100vw - 2rem));
+            margin: 0 auto;
+            padding: 0.55rem 0;
+        }
+
+        .nav-row {
+            width: 100%;
+            min-height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            gap: 1rem;
+            padding: 0 1.05rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.04));
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .brand {
+            color: #ffffff;
+            font-size: 1.26rem;
+            font-weight: 800;
+            letter-spacing: 0.01em;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.45rem;
+            margin-left: auto;
+            width: min(640px, 56%);
+            justify-content: first baseline;
+        }
+
+        .nav-links a {
+            position: relative;
+            color: rgba(232, 239, 246, 0.82);
+            font-size: 0.94rem;
+            font-weight: 500;
+            transition: color 0.25s ease;
+            padding: 0.15rem 0;
+        }
+
+        .nav-links a:hover {
+            color: #ffffff;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -0.42rem;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--highlight-yellow));
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.28s ease;
+        }
+
+        .nav-links a:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .nav-cta {
+            margin-left: 0.25rem;
+            min-height: 42px;
+            padding: 0.55rem 1.15rem;
+            font-size: 0.88rem;
+            letter-spacing: 0.01em;
+            border: 0;
+            box-shadow: 0 10px 20px rgba(6, 147, 227, 0.35), 0 0 18px rgba(6, 147, 227, 0.28);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-1px) scale(1.04);
+            filter: saturate(1.07);
+            box-shadow: 0 16px 30px rgba(6, 147, 227, 0.44), 0 0 26px rgba(252, 185, 0, 0.25);
+        }
+
+        .menu-toggle {
+            display: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.32);
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .menu-toggle:hover {
+            background: rgba(255, 255, 255, 0.11);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .menu-toggle.open svg {
+            transform: rotate(90deg);
+            transition: transform 0.28s ease;
+        }
+
+        /* Skip link for accessibility */
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: auto;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+        }
+
+        .skip-link:focus {
+            left: 16px;
+            top: 12px;
+            width: auto;
+            height: auto;
+            padding: 8px 12px;
+            background: var(--accent-blue);
+            color: #fff;
+            border-radius: 6px;
+            z-index: 2000;
+        }
+
+        .container {
+            width: var(--container);
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: min(1140px, calc(100vw - 2rem));
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 300px;
+            position: relative;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            color: #ffffff;
+            background-image:
+                linear-gradient(120deg, rgba(8, 16, 28, 0.8), rgba(8, 16, 28, 0.64)),
+                url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=80");
+            background-size: cover;
+            background-position: center;
+            padding: 4.5rem 0;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* About Section */
+        .about {
+            padding: 5rem 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-blue);
+        }
+
+        .about-content p {
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: var(--text-muted);
+        }
+
+        .about-image {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-lg);
+            height: 440px;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: #07111f;
+            color: var(--surface);
+            padding: 5rem 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            color: #dfe6ef;
+            font-size: 1.1rem;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 5rem 0;
+            background: #07111f;
+        }
+
+        .services-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .services-header h2 {
+            font-size: 2.5rem;
+            color: var(--surface);
+            margin-bottom: 1rem;
+        }
+
+        .services-header p {
+            color: #dfe6ef;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--bg-soft);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lift);
+        }
+
+        .service-card-image {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--bg-soft), var(--line));
+        }
+
+        .service-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .service-card-content {
+            padding: 2rem;
+        }
+
+        .service-card h3 {
+            color: var(--accent-blue);
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Mission & Vision Section */
+        .mission-vision {
+            padding: 5rem 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .mission-vision-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .mission-item h3,
+        .vision-item h3 {
+            color: var(--accent-blue);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .mission-item h3::before,
+        .vision-item h3::before {
+            content: '';
+            width: 4px;
+            height: 4px;
+            background: var(--accent-blue);
+            border-radius: 50%;
+        }
+
+        .mission-item p,
+        .vision-item p {
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        .mission-vision-image {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-lg);
+            height: 500px;
+        }
+
+        .mission-vision-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background: #07111f;
+            color: var(--surface);
+            padding: 5rem 0;
+        }
+
+        .testimonials-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .testimonials-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .testimonials-header p {
+            color: #dfe6ef;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: #0c1729;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .stars {
+            color: #ffc107;
+            font-size: 1.2rem;
+            letter-spacing: 0.2rem;
+        }
+
+        .testimonial-quote {
+            flex-grow: 1;
+            color: #dfe6ef;
+            font-style: italic;
+            line-height: 1.7;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .author-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .author-name {
+            font-weight: 500;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: #07111f;
+            color: var(--surface);
+            padding: 5rem 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .cta-content h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-content h2 strong {
+            color: var(--accent-blue);
+        }
+
+        .cta-content p {
+            color: #dfe6ef;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-image {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-lg);
+            height: 400px;
+        }
+
+        .cta-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Footer */
+        .footer {
+            background: #101b28;
+            color: #d5dee8;
+            padding: 2.6rem 0 1.6rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .footer h3 {
+            font-size: 1rem;
+            color: #ffffff;
+            margin-bottom: 0.8rem;
+        }
+
+        .footer p,
+        .footer a {
+            color: #c5d0dc;
+            font-size: 0.95rem;
+        }
+
+        .footer a:hover {
+            color: var(--highlight-yellow);
+        }
+
+        .footer-links {
+            display: grid;
+            gap: 0.45rem;
+        }
+
+        .footer-bottom {
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            font-size: 0.9rem;
+            color: #97a6b7;
+            text-align: center;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 980px) {
+            .about,
+            .mission-vision,
+            .cta-section,
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .about-image,
+            .mission-vision-image,
+            .cta-image {
+                height: 300px;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 76px;
+                left: 0;
+                right: 0;
+                background: rgba(7, 14, 24, 0.95);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 1.5rem;
+                border-radius: 0 0 16px 16px;
+                gap: 1rem;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+                margin-left: 0 !important;
+                width: 100% !important;
+                justify-content: flex-start;
+                z-index: 999;
+            }
+
+            .nav-links.open {
+                max-height: 400px;
+            }
+
+            .menu-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 780px) {
+            .hero {
+                padding: 3rem 0;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .about,
+            .mission-vision,
+            .cta-section {
+                padding: 3rem 1rem;
+            }
+
+            .services,
+            .testimonials,
+            .stats {
+                padding: 3rem 1rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .hero {
+                padding: 2rem 1rem;
+                min-height: 250px;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .about,
+            .about-content h2,
+            .mission-vision,
+            .services,
+            .testimonials,
+            .cta-section {
+                padding: 2rem 1rem;
+            }
+
+            .about-content h2,
+            .services-header h2,
+            .testimonials-header h2,
+            .cta-content h2 {
+                font-size: 1.5rem;
+            }
+
+            .services-grid,
+            .testimonials-grid,
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .service-card-content {
+                padding: 1.5rem;
+            }
+
+            .nav-shell {
+                padding: 0.4rem 0;
+            }
+
+            .nav-row {
+                min-height: 60px;
+                padding: 0 0.8rem;
+                border-radius: 12px;
+            }
+
+            .brand {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#maincontent">Skip to main content</a>
+
+    <!-- Header -->
+    <header class="site-header" id="top">
+        <div class="nav-shell">
+            <nav class="nav-row" aria-label="Main navigation">
+                <a class="brand" href="index.html">Jai Ambe Digital</a>
+                <button class="menu-toggle" id="menuToggle" aria-controls="navLinks" aria-expanded="false" aria-label="Toggle menu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M3 6h18" />
+                        <path d="M3 12h18" />
+                        <path d="M3 18h18" />
+                    </svg>
+                </button>
+                <div class="nav-links" id="navLinks">
+                    <a href="index.html">Home</a>
+                    <a href="#about">About</a>
+                    <a href="index.html#services">Services</a>
+                    <a href="index.html#contact">Contact</a>
+                    <a class="btn btn-primary nav-cta" href="index.html#contact">Get Started</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div id="maincontent"></div>
+        <!-- Hero Section -->
+        <section class="hero" id="about">
+            <div class="container">
+                <h1>Get to know about us</h1>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about">
+            <div class="container" style="grid-column: 1 / -1;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;">
+                    <div class="about-content">
+                        <h2>About Jai Ambe Digital</h2>
+                        <p><strong>Jai Ambe Digital</strong> is a full-service digital marketing and communication solutions agency dedicated to helping businesses grow online. Founded with a vision to empower brands with smart digital tools, we focus on delivering performance-driven marketing strategies that generate real results.</p>
+                        <p>What makes us different is our <strong>360-degree approach</strong>. We don't just run campaigns; we build complete digital ecosystems. From attracting leads to nurturing customers and converting sales, we handle every stage of your growth journey.</p>
+                        <p>Our team consists of skilled marketers, developers, designers, and strategists who bring creativity and technical expertise together. We believe in understanding your business first—your goals, challenges, and audience—before crafting a customized strategy.</p>
+                    </div>
+                    <div class="about-image">
+                        <img src="https://websitedemos.net/wp-content/uploads/2023/10/natures-01-1024x683.jpg" alt="About Jai Ambe Digital">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats">
+            <div class="container" style="grid-column: 1 / -1;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; text-align: center; width: 100%;">
+                    <div class="stat-item">
+                        <h3>5+</h3>
+                        <p>Years of Experience</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>98%</h3>
+                        <p>Client Satisfaction Rate</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>10K+</h3>
+                        <p>Photos Delivered</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>150+</h3>
+                        <p>Projects Completed</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="services">
+            <div class="container">
+                <div class="services-header">
+                    <h2>Services We Offer</h2>
+                    <p>Explore our comprehensive range of digital marketing and communication solutions designed to drive your business growth.</p>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-card-image">
+                            <img src="https://websitedemos.net/wp-content/uploads/2023/10/natures-01-1024x683.jpg" alt="Bulk SMS Marketing">
+                        </div>
+                        <div class="service-card-content">
+                            <h3>Bulk SMS Marketing</h3>
+                            <p>Reach your audience instantly with our scalable bulk SMS solutions designed for maximum engagement and conversion.</p>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-card-image">
+                            <img src="https://websitedemos.net/wp-content/uploads/2023/10/natures-01-1024x683.jpg" alt="RCS Messages">
+                        </div>
+                        <div class="service-card-content">
+                            <h3>RCS Messages</h3>
+                            <p>Next-generation messaging with rich media, interactive elements, and superior delivery rates.</p>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-card-image">
+                            <img src="https://websitedemos.net/wp-content/uploads/2023/10/natures-01-1024x683.jpg" alt="Meta Verified WhatsApp API">
+                        </div>
+                        <div class="service-card-content">
+                            <h3>Meta Verified WhatsApp API</h3>
+                            <p>Verified communication channel with WhatsApp API for business messaging and customer support.</p>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-card-image">
+                            <img src="https://websitedemos.net/wp-content/uploads/2023/10/natures-01-1024x683.jpg" alt="Bulk Voice Calls">
+                        </div>
+                        <div class="service-card-content">
+                            <h3>Bulk Voice Calls</h3>
+                            <p>Automated voice campaigns for alerts, announcements, and personalized customer outreach.</p>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-card-image">
+                            <img src="https://websitedemos.net/wp-content/uploads/2023/10/desserts-01-1024x683.jpg" alt="Social Media Marketing">
+                        </div>
+                        <div class="service-card-content">
+                            <h3>Social Media Marketing</h3>
+                            <p>Strategic social media management to build brand presence and engage your target audience.</p>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-card-image">
+                            <img src="https://websitedemos.net/wp-content/uploads/2023/10/snow-mountains-01-1024x683.jpg" alt="Website Development">
+                        </div>
+                        <div class="service-card-content">
+                            <h3>Website Development</h3>
+                            <p>Custom-built, responsive websites optimized for performance and user experience.</p>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-card-image">
+                            <img src="https://websitedemos.net/wp-content/uploads/2023/10/snow-mountains-01-1024x683.jpg" alt="Search Engine Optimisation">
+                        </div>
+                        <div class="service-card-content">
+                            <h3>Search Engine Optimisation</h3>
+                            <p>Data-driven SEO strategies to improve your online visibility and organic search rankings.</p>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-card-image">
+                            <img src="https://websitedemos.net/wp-content/uploads/2023/10/trees-rivers-01-1024x683.jpg" alt="Google Ads">
+                        </div>
+                        <div class="service-card-content">
+                            <h3>Google Ads</h3>
+                            <p>Targeted PPC campaigns to drive qualified traffic and maximize your advertising ROI.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission & Vision Section -->
+        <section class="mission-vision">
+            <div class="container" style="grid-column: 1 / -1;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+                    <div class="mission-vision-content">
+                        <div class="mission-item">
+                            <h3>Our mission</h3>
+                            <p>Our mission is to help companies connect with their audience, build trust, deliver result-driven digital marketing and communication solutions that help businesses expand their reach, strengthen customer engagement, and increase revenue.</p>
+                        </div>
+                        <div class="vision-item">
+                            <h3>Our vision</h3>
+                            <p>To become a leading digital marketing and communication solutions provider, empowering businesses to grow through innovation, technology, and data-driven strategies. We envision a future where every brand can connect with its audience effortlessly, build lasting relationships, and achieve sustainable digital success with <strong>Jai Ambe Digital.</strong></p>
+                        </div>
+                    </div>
+                    <div class="mission-vision-image">
+                        <img src="http://jai-ambe-digital.local/wp-content/uploads/2026/02/82a8570401135007081e6843cc78a63f.jpg" alt="Our mission and vision">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials">
+            <div class="container">
+                <div class="testimonials-header">
+                    <h2>What Our Customers Say</h2>
+                    <p>Hear from our satisfied customers who have experienced the quality and value of our products and services.</p>
+                </div>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="testimonial-quote">Working with <strong>Jai Ambe Digital</strong> was the best decision for our business growth. Highly professional team with real results.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <img src="https://websitedemos.net/wp-content/uploads/2023/10/testimonial-skip-01.jpg" alt="Mokshit Shah">
+                            </div>
+                            <div class="author-name">Mokshit Shah</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="testimonial-quote">Professional service, transparent reporting, and great communication. They optimized our campaigns perfectly for ROI.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <img src="https://websitedemos.net/wp-content/uploads/2023/10/testimonial-skip-08.jpg" alt="Syna Dmello">
+                            </div>
+                            <div class="author-name">Syna Dmello</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="testimonial-quote">Their <strong>Verified WhatsApp API</strong> and <strong>RCS messaging</strong> solutions significantly improved our customer engagement and response rate.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <img src="https://websitedemos.net/wp-content/uploads/2023/10/testimonial-skip-10.jpg" alt="Rakesh Sharma">
+                            </div>
+                            <div class="author-name">Rakesh Sharma</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="testimonial-quote">We partnered with Jai Ambe Digital for social media marketing and website development, and the results exceeded expectations.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <img src="https://websitedemos.net/wp-content/uploads/2023/10/testimonial-skip-13.jpg" alt="Gunjan Patel">
+                            </div>
+                            <div class="author-name">Gunjan Patel</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="testimonial-quote">The automation solutions implemented through <strong>WhatsApp</strong> and <strong>RCS campaigns</strong> streamlined our communication process and improved customer satisfaction.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <img src="https://websitedemos.net/wp-content/uploads/2023/10/testimonial-skip-03.jpg" alt="Julie Shah">
+                            </div>
+                            <div class="author-name">Julie Shah</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="testimonial-quote">Jai Ambe Digital is more than a service provider, they are a growth partner. Their integrated solutions have delivered measurable ROI.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <img src="https://websitedemos.net/wp-content/uploads/2023/10/testimonial-skip-06.jpg" alt="Ajay Sanghvi">
+                            </div>
+                            <div class="author-name">Ajay Sanghvi</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="container" style="grid-column: 1 / -1;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;">
+                    <div class="cta-content">
+                        <h2>Building Powerful <strong>Networks</strong> for Business Growth</h2>
+                        <p>At <strong>Jai Ambe Digital</strong>, we help brands establish meaningful professional connections that open doors to new opportunities, partnerships, and clients. Through strategic communication tools, digital platforms, and targeted outreach, we ensure your brand reaches the right audience at the right time.</p>
+                        <p>Effective networking not only increases visibility but also builds credibility and long-term trust. Our approach focuses on creating valuable relationships that contribute directly to sustainable growth and market influence.</p>
+                    </div>
+                    <div class="cta-image">
+                        <img src="http://jai-ambe-digital.local/wp-content/uploads/2026/02/cea7c065b255518c1b2b70a6163d976b.jpg" alt="Building Networks">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <section>
+                    <h3>Jai Ambe Digital</h3>
+                    <p>Your trusted growth partner for telecommunication and digital marketing solutions.</p>
+                </section>
+                <section>
+                    <h3>Quick Links</h3>
+                    <div class="footer-links">
+                        <a href="index.html">Home</a>
+                        <a href="#about">About</a>
+                        <a href="index.html#services">Services</a>
+                        <a href="#contact">Contact</a>
+                    </div>
+                </section>
+                <section>
+                    <h3>Contact Info</h3>
+                    <div class="footer-links">
+                        <a href="mailto:ritulshah123@gmail.com">ritulshah123@gmail.com</a>
+                        <a href="tel:+919096935550">+91 9096935550</a>
+                        <span>India | Remote Services</span>
+                    </div>
+                </section>
+            </div>
+            <div class="footer-bottom">© <span id="year">2026</span> Jai Ambe Digital. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script>
+        const header = document.querySelector('.site-header');
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const handleHeaderShadow = () => {
+            header.classList.toggle('scrolled', window.scrollY > 8);
+        };
+
+        window.addEventListener('scroll', handleHeaderShadow, { passive: true });
+        handleHeaderShadow();
+
+        menuToggle.addEventListener('click', () => {
+            const isOpen = navLinks.classList.toggle('open');
+            menuToggle.classList.toggle('open', isOpen);
+            menuToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        navLinks.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+                menuToggle.classList.remove('open');
+                menuToggle.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // Set footer year dynamically
+        const yearEl = document.getElementById('year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.18,
+            rootMargin: '0px 0px -40px 0px'
+        });
+
+        revealElements.forEach((el) => revealObserver.observe(el));
+    </script>
+</body>
+</html>

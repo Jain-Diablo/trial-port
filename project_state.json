@@ -1,0 +1,105 @@
+{
+  "project": "WordPress to HTML Conversion",
+  "created": "2026-05-01",
+  "conversions": [
+    {
+      "id": 1,
+      "name": "about",
+      "input": "pages/about.txt",
+      "output": "output/about.html",
+      "status": "completed",
+      "date_converted": "2026-05-01",
+      "details": {
+        "blocks_removed": "WordPress UAGB blocks",
+        {
+          "project": "WordPress to HTML Conversion",
+          "created": "2026-05-01",
+          "conversions": [
+            {
+              "id": 1,
+              "name": "about",
+              "input": "pages/about",
+              "output": "output/about.html",
+              "status": "completed",
+              "date_converted": "2026-05-01"
+            },
+            {
+              "id": 2,
+              "name": "contact",
+              "input": "pages/contact",
+              "output": "output/contact.html",
+              "status": "completed",
+              "date_converted": "2026-05-01"
+            },
+            {
+              "id": 3,
+              "name": "sms",
+              "input": "pages/sms",
+              "output": "output/sms.html",
+              "status": "completed",
+              "date_converted": "2026-05-01"
+            },
+            {
+              "id": 4,
+              "name": "rcs",
+              "input": "pages/rcs",
+              "output": "output/rcs.html",
+              "status": "completed",
+              "date_converted": "2026-05-01"
+            },
+            {
+              "id": 5,
+              "name": "whatsapp",
+              "input": "pages/whatsapp",
+              "output": "output/whatsapp.html",
+              "status": "completed",
+              "date_converted": "2026-05-01"
+            },
+            {
+              "id": 6,
+              "name": "bulk-voice-call",
+              "input": "pages/bulk voice call",
+              "output": "output/bulk-voice-call.html",
+              "status": "completed",
+              "date_converted": "2026-05-01"
+            },
+            {
+              "id": 7,
+              "name": "website",
+              "input": "pages/website",
+              "output": "output/website.html",
+              "status": "completed",
+              "date_converted": "2026-05-01"
+            },
+            {
+              "id": 8,
+              "name": "social-media",
+              "input": "pages/social media",
+              "output": "output/social-media.html",
+              "status": "completed",
+              "date_converted": "2026-05-01"
+            },
+            {
+              "id": 9,
+              "name": "seo",
+              "input": "pages/seo",
+              "output": "output/seo.html",
+              "status": "completed",
+              "date_converted": "2026-05-01"
+            },
+            {
+              "id": 10,
+              "name": "google-ads",
+              "input": "pages/google ads",
+              "output": "output/google-ads.html",
+              "status": "completed",
+              "date_converted": "2026-05-01"
+            }
+          ],
+          "summary": {
+            "total_conversions": 10,
+            "completed": 10,
+            "pending": 0
+          }
+        }
+                "colors": {

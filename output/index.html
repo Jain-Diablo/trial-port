@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Jai Ambe Digital - Telecommunication and Digital Marketing Growth Partner" />
+  <title>Jai Ambe Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --accent-blue: #0693e3;
+      --highlight-yellow: #fcb900;
+      --text-dark: #1b2530;
+      --text-muted: #5c6773;
+      --surface: #ffffff;
+      --bg-soft: #f5f8fc;
+      --line: #dfe6ef;
+      --shadow-soft: 0 16px 40px rgba(12, 24, 38, 0.1);
+      --shadow-lift: 0 24px 44px rgba(8, 36, 58, 0.16);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --container: min(1140px, calc(100vw - 2rem));
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text-dark);
+      background: #ffffff;
+      line-height: 1.6;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: var(--container);
+      margin: 0 auto;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      min-height: 52px;
+      padding: 0.8rem 1.6rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent-blue);
+      color: #ffffff;
+      box-shadow: 0 16px 28px rgba(6, 147, 227, 0.32);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 34px rgba(6, 147, 227, 0.38);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: rgba(255, 255, 255, 0.55);
+      color: #ffffff;
+    }
+
+    .btn-outline:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .section {
+      padding: 5rem 0;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #13202f;
+    }
+
+    .section-head p {
+      margin-top: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(7, 14, 24, 0.38);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    .site-header::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(6, 147, 227, 0), rgba(6, 147, 227, 0.6), rgba(252, 185, 0, 0.55), rgba(6, 147, 227, 0));
+      opacity: 0.72;
+      pointer-events: none;
+    }
+
+    .site-header.scrolled {
+      background: rgba(7, 14, 24, 0.66);
+      box-shadow: 0 14px 34px rgba(7, 18, 31, 0.34);
+    }
+
+    .nav-shell {
+      width: min(1160px, calc(100vw - 2rem));
+      margin: 0 auto;
+      padding: 0.55rem 0;
+    }
+
+    .nav-row {
+      width: 100%;
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      gap: 1rem;
+      padding: 0 1.05rem;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.04));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .brand {
+      color: #ffffff;
+      font-size: 1.26rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.45rem;
+      margin-left: auto;
+      width: min(640px, 56%);
+      justify-content: first baseline;
+    }
+
+    .nav-links a {
+      position: relative;
+      color: rgba(232, 239, 246, 0.82);
+      font-size: 0.94rem;
+      font-weight: 500;
+      transition: color 0.25s ease;
+      padding: 0.15rem 0;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.42rem;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent-blue), var(--highlight-yellow));
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.28s ease;
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .nav-cta {
+      margin-left: 0.25rem;
+      min-height: 42px;
+      padding: 0.55rem 1.15rem;
+      font-size: 0.88rem;
+      letter-spacing: 0.01em;
+      /* background: linear-gradient(135deg, #0693e3, #17b1ff 46%, #fcb900); */
+      border: 0;
+      box-shadow: 0 10px 20px rgba(6, 147, 227, 0.35), 0 0 18px rgba(6, 147, 227, 0.28);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px) scale(1.04);
+      filter: saturate(1.07);
+      box-shadow: 0 16px 30px rgba(6, 147, 227, 0.44), 0 0 26px rgba(252, 185, 0, 0.25);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .menu-toggle:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .hero {
+      min-height: calc(100vh - 84px);
+      position: relative;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: #ffffff;
+      background-image:
+        linear-gradient(120deg, rgba(8, 16, 28, 0.8), rgba(8, 16, 28, 0.64)),
+        url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=80");
+      background-size: cover;
+      background-position: center;
+      padding: 4.5rem 0;
+    }
+
+    .hero-content {
+      width: min(900px, 100%);
+      margin: 0 auto;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2rem, 5.2vw, 4rem);
+      line-height: 1.18;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-content p {
+      margin: 1.3rem auto 0;
+      color: rgba(237, 244, 250, 0.9);
+      max-width: 760px;
+      font-size: clamp(1rem, 2.2vw, 1.1rem);
+    }
+
+    .hero-actions {
+      margin-top: 2rem;
+      display: inline-flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 2.2rem;
+      align-items: center;
+    }
+
+    .about-copy h2 {
+      font-size: clamp(1.75rem, 4vw, 2.6rem);
+      line-height: 1.2;
+      color: #122131;
+    }
+
+    .about-copy p {
+      margin-top: 1rem;
+      color: var(--text-muted);
+    }
+
+    .about-copy .btn {
+      margin-top: 1.6rem;
+      background: var(--highlight-yellow);
+      color: #1e2125;
+      box-shadow: 0 12px 24px rgba(252, 185, 0, 0.34);
+    }
+
+    .about-copy .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 28px rgba(252, 185, 0, 0.38);
+    }
+
+    .about-media img {
+      width: 100%;
+      height: 100%;
+      min-height: 320px;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .highlight-strip {
+      padding: 4rem 0;
+      background-image:
+        linear-gradient(90deg, rgba(6, 147, 227, 0.82), rgba(8, 34, 58, 0.76)),
+        url("https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    .highlight-strip h2 {
+      font-size: clamp(1.6rem, 3vw, 2.5rem);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .highlight-strip .btn {
+      background: var(--highlight-yellow);
+      color: #1f2730;
+      box-shadow: 0 14px 26px rgba(0, 0, 0, 0.18);
+    }
+
+    .services-title {
+      padding-bottom: 0.6rem;
+    }
+
+    .services-title h2 {
+      text-align: center;
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      color: #132231;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-7px);
+      box-shadow: var(--shadow-lift);
+    }
+
+    .service-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 1.1rem 1.1rem 1.2rem;
+    }
+
+    .card-body h3 {
+      font-size: 1.2rem;
+      color: #132130;
+      line-height: 1.3;
+    }
+
+    .card-body p {
+      margin-top: 0.65rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .gallery-section {
+      padding: 80px 0;
+      background: #f7f9fc;
+    }
+
+    .gallery-shell {
+      width: min(1200px, 100%);
+      margin: 0 auto;
+    }
+
+    .gallery-head {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .gallery-head h2 {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      color: #132231;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: 180px;
+      gap: 18px;
+    }
+
+    /* Main hero card */
+    .work-large {
+      grid-column: span 7;
+      grid-row: span 2;
+    }
+
+    /* Right side */
+    .work-right-top-1 {
+      grid-column: span 5;
+      grid-row: span 1;
+    }
+
+    .work-right-top-2 {
+      grid-column: span 5;
+      grid-row: span 1;
+    }
+
+    /* Middle small cards */
+    .work-wide {
+      grid-column: span 12;
+    }
+
+    /* Bottom row */
+    .work-bottom-1,
+    .work-bottom-2,
+    .work-bottom-3 {
+      grid-column: span 4;
+    }
+
+    .showcase-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      background: #000;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      transition: all 0.35s ease;
+    }
+
+    .showcase-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1);
+      transition: transform 0.5s ease;
+      filter: brightness(0.9);
+    }
+
+    .showcase-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+      opacity: 0.6;
+      transition: opacity 0.3s ease;
+    }
+
+    .showcase-overlay {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      color: #ffffff;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: 0.3s ease;
+      z-index: 1;
+    }
+
+    .showcase-overlay h3 {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .showcase-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .showcase-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .showcase-card:hover::after {
+      opacity: 0.85;
+    }
+
+    .showcase-card:hover .showcase-overlay {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .footer {
+      margin-top: 4rem;
+      background: #101b28;
+      color: #d5dee8;
+      padding: 2.6rem 0 1.6rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .footer h3 {
+      font-size: 1rem;
+      color: #ffffff;
+      margin-bottom: 0.8rem;
+    }
+
+    .footer p,
+    .footer a {
+      color: #c5d0dc;
+      font-size: 0.95rem;
+    }
+
+    .footer a:hover {
+      color: var(--highlight-yellow);
+    }
+
+    .footer-links {
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .footer-bottom {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.9rem;
+      color: #97a6b7;
+      text-align: center;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .about-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .about-media img {
+        min-height: 260px;
+      }
+
+      .showcase-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: none;
+        grid-auto-rows: 220px;
+      }
+
+      .work-large,
+      .work-right-top-1,
+      .work-right-top-2,
+      .work-wide,
+      .work-bottom-1,
+      .work-bottom-2,
+      .work-bottom-3 {
+        grid-column: span 1;
+        grid-row: auto;
+      }
+
+      .work-large {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 0.65rem);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        background: rgba(9, 18, 30, 0.94);
+        backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 16px;
+        padding: 0.9rem;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-8px);
+        transition: opacity 0.2s ease, transform 0.2s ease;
+        box-shadow: 0 20px 32px rgba(6, 18, 30, 0.35);
+      }
+
+      .nav-links.open {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      .nav-links a {
+        padding: 0.7rem 0.5rem;
+      }
+
+      .nav-links a::after {
+        bottom: 0.3rem;
+      }
+
+      .nav-cta {
+        margin: 0.45rem 0 0;
+        width: 100%;
+      }
+
+      .nav-row {
+        position: relative;
+      }
+
+      .section {
+        padding: 3.7rem 0;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 6rem 0 4.2rem;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .showcase-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 220px;
+      }
+
+      .gallery-head {
+        margin-bottom: 1.2rem;
+      }
+
+      .work-large {
+        grid-column: span 1;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container,
+      .nav-shell {
+        width: min(100vw - 1.2rem, 1140px);
+      }
+
+      .section {
+        padding: 3.2rem 0;
+      }
+
+      .hero-content h1 {
+        font-size: clamp(1.75rem, 7vw, 2.4rem);
+      }
+
+      .hero-actions {
+        width: 100%;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .service-card img {
+        height: 190px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="nav-shell">
+      <nav class="nav-row" aria-label="Main navigation">
+        <a class="brand" href="#home">Jai Ambe Digital</a>
+        <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-label="Toggle menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M3 6h18" />
+            <path d="M3 12h18" />
+            <path d="M3 18h18" />
+          </svg>
+        </button>
+        <div class="nav-links" id="navLinks">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#contact">Contact</a>
+          <a class="btn btn-primary nav-cta" href="#contact">Get Started</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content reveal">
+          <h1>Welcome to Jai Ambe Digital, your trusted Growth partner for Telecommunication &amp; Digital Marketing</h1>
+          <p>
+            We build reliable communication infrastructure and performance-first campaigns that help businesses connect,
+            convert, and scale with confidence.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Contact Page</a>
+            <a class="btn btn-outline" href="#services">View Services</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <article class="about-copy reveal">
+          <h2>Our vision is to simplify digital growth with powerful communication and marketing solutions.</h2>
+          <p>
+            Jai Ambe Digital provides end-to-end services including Bulk SMS, WhatsApp API integration, Voice Calls,
+            Website Development, Digital Marketing, CRM implementation, and mobile app solutions. We combine strategy,
+            technology, and execution to create measurable growth for modern businesses.
+          </p>
+          <a class="btn" href="#services">Read More</a>
+        </article>
+        <figure class="about-media reveal">
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80" alt="Digital team discussing growth strategy" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="highlight-strip reveal" aria-label="Subscription call to action">
+      <div class="container">
+        <h2>Ready to accelerate your outreach and digital growth?</h2>
+        <a class="btn" href="#contact">Subscribe Now</a>
+      </div>
+    </section>
+
+    <section class="section services-title" id="services">
+      <div class="container section-head reveal">
+        <h2>Digital Marketing Services</h2>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <img src="https://images.unsplash.com/photo-1596524430615-b46475ddff6e?auto=format&fit=crop&w=1100&q=80" alt="Bulk SMS campaign dashboard" />
+            <div class="card-body">
+              <h3>Bulk SMS</h3>
+              <p>Send high-volume promotional and transactional messages with dependable delivery and real-time reporting.</p>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1100&q=80" alt="RCS messaging experience on mobile" />
+            <div class="card-body">
+              <h3>RCS Messaging</h3>
+              <p>Deliver rich media, interactive messaging experiences that drive stronger customer engagement.</p>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <img src="https://images.unsplash.com/photo-1526379095098-d400fd0bf935?auto=format&fit=crop&w=1100&q=80" alt="WhatsApp Business API integration" />
+            <div class="card-body">
+              <h3>WhatsApp Business API</h3>
+              <p>Enable conversational support and campaign journeys through secure, scalable WhatsApp integrations.</p>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1100&q=80" alt="Modern website development on laptop" />
+            <div class="card-body">
+              <h3>Website Development</h3>
+              <p>Create fast, responsive websites focused on user experience, lead generation, and brand credibility.</p>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <img src="https://images.unsplash.com/photo-1611926653458-09294b3142bf?auto=format&fit=crop&w=1100&q=80" alt="Social media marketing analytics" />
+            <div class="card-body">
+              <h3>Social Media Marketing</h3>
+              <p>Build audience trust and consistent reach with platform-specific strategies and compelling content.</p>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <img src="https://images.unsplash.com/photo-1562577309-4932fdd64cd1?auto=format&fit=crop&w=1100&q=80" alt="Google Ads campaign optimization" />
+            <div class="card-body">
+              <h3>Google Ads</h3>
+              <p>Generate qualified leads with conversion-focused ad campaigns, smart bidding, and continuous optimization.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery-section" id="gallery">
+      <div class="container">
+        <div class="gallery-shell">
+          <div class="gallery-head reveal">
+            <h2>Featured Work Showcase</h2>
+          </div>
+
+          <div class="showcase-grid">
+            <article class="showcase-card work-large reveal">
+              <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1400&q=80" alt="Team collaborating over digital campaign analytics" />
+              <div class="showcase-overlay"><h3>Bulk SMS</h3></div>
+            </article>
+
+            <article class="showcase-card work-right-top-1 reveal">
+              <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80" alt="Marketing performance dashboard and metrics" />
+              <div class="showcase-overlay"><h3>Marketing</h3></div>
+            </article>
+
+            <article class="showcase-card work-right-top-2 reveal">
+              <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1000&q=80" alt="Business team in strategy discussion" />
+              <div class="showcase-overlay"><h3>Consulting</h3></div>
+            </article>
+
+            <article class="showcase-card work-wide reveal">
+              <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1200&q=80" alt="Creative digital campaign production setup" />
+              <div class="showcase-overlay"><h3>Campaign</h3></div>
+            </article>
+
+            <article class="showcase-card work-bottom-1 reveal">
+              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80" alt="Data intelligence dashboard displayed on monitor" />
+              <div class="showcase-overlay"><h3>Analytics</h3></div>
+            </article>
+
+            <article class="showcase-card work-bottom-2 reveal">
+              <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1000&q=80" alt="Customer engagement tools and communication flow" />
+              <div class="showcase-overlay"><h3>Engagement</h3></div>
+            </article>
+
+            <article class="showcase-card work-bottom-3 reveal">
+              <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=1000&q=80" alt="Mobile messaging interface and campaign creative" />
+              <div class="showcase-overlay"><h3>WhatsApp API</h3></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <section>
+          <h3>Jai Ambe Digital</h3>
+          <p>Your trusted growth partner for telecommunication and digital marketing solutions.</p>
+        </section>
+        <section>
+          <h3>Quick Links</h3>
+          <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </section>
+        <section>
+          <h3>Contact Info</h3>
+          <div class="footer-links">
+            <a href="mailto:info@jaiambedigital.com">info@jaiambedigital.com</a>
+            <a href="tel:+910000000000">+91 00000 00000</a>
+            <span>India | Remote Services</span>
+          </div>
+        </section>
+      </div>
+      <div class="footer-bottom">© 2026 Jai Ambe Digital. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.querySelector('.site-header');
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    const revealElements = document.querySelectorAll('.reveal');
+
+    const handleHeaderShadow = () => {
+      header.classList.toggle('scrolled', window.scrollY > 8);
+    };
+
+    window.addEventListener('scroll', handleHeaderShadow, { passive: true });
+    handleHeaderShadow();
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.18,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    revealElements.forEach((element) => revealObserver.observe(element));
+  </script>
+</body>
+</html>

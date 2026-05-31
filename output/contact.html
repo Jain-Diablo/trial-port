@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact Jai Ambe Digital - Get in Touch with Our Team">
+    <title>Contact Us - Jai Ambe Digital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent-blue: #0693e3;
+            --highlight-yellow: #fcb900;
+            --text-dark: #1b2530;
+            --text-muted: #5c6773;
+            --surface: #ffffff;
+            --bg-soft: #f5f8fc;
+            --line: #dfe6ef;
+            --shadow-soft: 0 16px 40px rgba(12, 24, 38, 0.1);
+            --shadow-lift: 0 24px 44px rgba(8, 36, 58, 0.16);
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --container: min(1140px, calc(100vw - 2rem));
+            --bg-gradient: linear-gradient(90deg, rgba(6, 147, 227, 0.5) 29%, rgba(155, 81, 224, 0.5) 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--text-dark);
+            background: #ffffff;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, p {
+            margin: 0;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            min-height: 52px;
+            padding: 0.8rem 1.6rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--accent-blue);
+            color: #ffffff;
+            box-shadow: 0 16px 28px rgba(6, 147, 227, 0.32);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 22px 34px rgba(6, 147, 227, 0.38);
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(7, 14, 24, 0.38);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            transition: box-shadow 0.25s ease, background-color 0.25s ease;
+        }
+
+        .site-header::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -1px;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(6, 147, 227, 0), rgba(6, 147, 227, 0.6), rgba(252, 185, 0, 0.55), rgba(6, 147, 227, 0));
+            opacity: 0.72;
+        }
+
+        .site-header.scrolled {
+            background: rgba(7, 14, 24, 0.75);
+            box-shadow: 0 16px 40px rgba(12, 24, 38, 0.08);
+        }
+
+        .nav-shell {
+            position: relative;
+            z-index: 1001;
+        }
+
+        .nav-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: var(--container);
+            margin: 0 auto;
+        }
+
+        .brand {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #ffffff;
+            cursor: pointer;
+            font-size: 1.5rem;
+            padding: 0.5rem;
+            transition: color 0.25s ease;
+        }
+
+        .menu-toggle:hover {
+            color: var(--accent-blue);
+        }
+
+        .menu-toggle.open svg {
+            transform: rotate(90deg);
+            transition: transform 0.28s ease;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: auto;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+        }
+
+        .skip-link:focus {
+            left: 16px;
+            top: 12px;
+            width: auto;
+            height: auto;
+            padding: 8px 12px;
+            background: var(--accent-blue);
+            color: #fff;
+            border-radius: 6px;
+            z-index: 2000;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.25s ease;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--highlight-yellow));
+            transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            margin-left: 1rem;
+        }
+
+        @media (max-width: 980px) {
+            .menu-toggle {
+                display: flex;
+                align-items: center;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                gap: 1rem;
+                background: rgba(7, 14, 24, 0.95);
+                backdrop-filter: blur(18px);
+                padding: 2rem;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+            }
+
+            .nav-links.open {
+                max-height: 500px;
+            }
+        }
+
+        .container {
+            max-width: var(--container);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #07111f 0%, #0c1729 100%);
+            color: #ffffff;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--accent-blue);
+        }
+
+        /* Contact Hero Banner */
+        .contact-banner {
+            background: var(--bg-gradient);
+            padding: 7rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .contact-banner-image {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            height: 400px;
+        }
+
+        .contact-banner-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .contact-banner-content h2 {
+            font-size: 2rem;
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+        }
+
+        .contact-banner-content p {
+            color: #ffffff;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Contact Form Section */
+        .contact-form-section {
+            background: var(--bg-gradient);
+            padding: 7rem 2rem;
+        }
+
+        .contact-form-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .form-column h3 {
+            font-size: 1.5rem;
+            color: var(--accent-blue);
+            margin-bottom: 2rem;
+        }
+
+        .contact-form {
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            display: grid;
+        }
+
+        .form-group.two-col {
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 0.8rem;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(6, 147, 227, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-btn {
+            background: var(--accent-blue);
+            color: #ffffff;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 999px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            width: 100%;
+            font-size: 1rem;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 22px 34px rgba(6, 147, 227, 0.38);
+        }
+
+        .contact-info-box {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .contact-info-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            align-items: flex-start;
+        }
+
+        .contact-info-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--accent-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: #ffffff;
+            font-size: 1.5rem;
+        }
+
+        .contact-info-content h4 {
+            color: #ffffff;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-info-content p {
+            color: #dfe6ef;
+            font-size: 0.95rem;
+        }
+
+        /* Social Icons */
+        .social-section {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .social-section p {
+            color: #ffffff;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            transition: transform 0.25s ease, background-color 0.25s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--highlight-yellow);
+            transform: translateY(-3px);
+        }
+
+        .social-links svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            background: var(--bg-gradient);
+            padding: 7rem 2rem;
+        }
+
+        .faq-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .faq-header h2 {
+            font-size: 2.2rem;
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+        }
+
+        .faq-items {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 1.5rem;
+            background: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: box-shadow 0.25s ease;
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            background: #ffffff;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            transition: background-color 0.25s ease;
+        }
+
+        .faq-question:hover {
+            background: var(--bg-soft);
+        }
+
+        .faq-question-text {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 1.05rem;
+        }
+
+        .faq-toggle {
+            color: var(--accent-blue);
+            font-size: 1.3rem;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.open .faq-toggle {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            background: var(--bg-soft);
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 300px;
+            padding: 1.5rem;
+        }
+
+        .faq-answer-text {
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        .footer {
+            background: #101b28;
+            color: #d5dee8;
+            padding: 2.6rem 0 1.6rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .footer h3 {
+            font-size: 1rem;
+            color: #ffffff;
+            margin-bottom: 0.8rem;
+        }
+
+        .footer p,
+        .footer a {
+            color: #c5d0dc;
+            font-size: 0.95rem;
+        }
+
+        .footer a:hover {
+            color: var(--highlight-yellow);
+        }
+
+        .footer-links {
+            display: grid;
+            gap: 0.45rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.6rem;
+            margin-top: 1.6rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.9rem;
+            color: #8a96a8;
+        }
+
+        /* Responsive */
+        @media (max-width: 980px) {
+            .contact-banner,
+            .contact-form-container {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-banner-image {
+                height: 300px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .contact-banner-content h2 {
+                font-size: 1.5rem;
+            }
+
+            .form-group.two-col {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .social-links {
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 780px) {
+            .contact-banner,
+            .contact-form-section,
+            .faq-section {
+                padding: 4rem 1rem;
+            }
+
+            .contact-banner-content h2 {
+                font-size: 1.3rem;
+            }
+
+            .contact-form {
+                padding: 1.5rem;
+            }
+
+            .faq-question {
+                padding: 1rem;
+            }
+
+            .faq-question-text {
+                font-size: 0.95rem;
+            }
+
+            .contact-form-container {
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .contact-banner-image {
+                height: 250px;
+            }
+
+            .contact-info-item {
+                padding: 1rem;
+            }
+
+            .social-links {
+                flex-wrap: wrap;
+            }
+
+            .faq-header h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#maincontent">Skip to main content</a>
+    <!-- Header -->
+    <header class="site-header" id="top">
+        <div class="nav-shell">
+            <nav class="nav-row" aria-label="Main navigation">
+                <a class="brand" href="index.html">Jai Ambe Digital</a>
+                <button class="menu-toggle" id="menuToggle" aria-controls="navLinks" aria-expanded="false" aria-label="Toggle menu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M3 6h18" />
+                        <path d="M3 12h18" />
+                        <path d="M3 18h18" />
+                    </svg>
+                </button>
+                <div class="nav-links" id="navLinks">
+                    <a href="index.html">Home</a>
+                    <a href="about.html#about">About</a>
+                    <a href="index.html#services">Services</a>
+                    <a href="#contact">Contact</a>
+                    <a class="btn btn-primary nav-cta" href="#contact">Get Started</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div id="maincontent"></div>
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Get in touch!</h1>
+        </section>
+
+        <!-- Contact Banner Section -->
+        <section class="contact-banner">
+            <div class="contact-banner-image">
+                <img src="http://jai-ambe-digital.local/wp-content/uploads/2026/01/ea0f04d81aa8e8df1acda9298be8ff0c-1-1024x1024.jpg" alt="Let's Connect & Grow Together">
+            </div>
+            <div class="contact-banner-content">
+                <h2>Let's Connect & Grow Together</h2>
+                <p><strong>🚀 Ready to Start? Let's turn your ideas into results.</strong></p>
+                <p>Have a question or need help with your project? We're here to support you.</p>
+                <p>Fill out the form and we'll get back to you within 24 hours.</p>
+                <a href="#contact-form" class="btn btn-primary">Get Started</a>
+            </div>
+        </section>
+
+        <!-- Contact Form & Info Section -->
+        <section class="contact-form-section" id="contact">
+            <div class="contact-form-container">
+                <div class="form-column">
+                    <h3>Send Us a Message</h3>
+                    <form class="contact-form" id="contact-form">
+                        <div class="form-group two-col">
+                            <div>
+                                <label for="fname">First Name</label>
+                                <input type="text" id="fname" name="first_name" required>
+                            </div>
+                            <div>
+                                <label for="lname">Last Name</label>
+                                <input type="text" id="lname" name="last_name" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Submit Form</button>
+                    </form>
+                </div>
+
+                <div class="form-column">
+                    <h3>Contact Us</h3>
+                    <div class="contact-info-box">
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">✉</div>
+                            <div class="contact-info-content">
+                                <h4>Email</h4>
+                                <p><a href="mailto:jaiambedigital01@gmail.com">jaiambedigital01@gmail.com</a></p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">📞</div>
+                            <div class="contact-info-content">
+                                <h4>Phone</h4>
+                                <p><a href="tel:+919594431182">+91 95944 31182</a></p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">📍</div>
+                            <div class="contact-info-content">
+                                <h4>Address</h4>
+                                <p>2ND, B-206, Shripal Complex, Near Petrol Pump, Agashi Road, Virar West - 401303</p>
+                            </div>
+                        </div>
+                        <div class="social-section">
+                            <p>Follow Us:</p>
+                            <div class="social-links">
+                                <a href="#facebook" aria-label="Facebook" title="Facebook">
+                                    <svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor"><path d="M504 256C504 119 393 8 256 8S8 119 8 256c0 123.8 90.69 226.4 209.3 245V327.7h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.8 0-40.41 19.12-40.41 38.73V256h68.78l-11 71.69h-57.78V501C413.3 482.4 504 379.8 504 256z"/></svg>
+                                </a>
+                                <a href="#instagram" aria-label="Instagram" title="Instagram">
+                                    <svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8z"/></svg>
+                                </a>
+                                <a href="#twitter" aria-label="Twitter" title="Twitter">
+                                    <svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor"><path d="M459.4 151.7c.325 4.548 .325 9.097 .325 13.65 0 138.7-105.6 298.6-298.6 298.6-59.45 0-114.7-17.22-161.1-47.11 8.447 .974 16.57 1.299 25.34 1.299 49.06 0 94.21-16.57 130.3-44.83-46.13-.975-84.79-31.19-98.11-72.77 6.498 .974 12.99 1.624 19.82 1.624 9.421 0 18.84-1.3 27.61-3.573-48.08-9.747-84.14-51.98-84.14-102.1v-1.299c13.97 7.797 30.21 12.67 47.43 13.32-28.26-18.84-46.78-51.01-46.78-87.39 0-19.49 5.197-37.36 14.29-52.95 51.65 63.67 129.3 105.3 216.4 109.8-1.624-7.797-2.599-15.92-2.599-24.04 0-57.83 46.78-104.9 104.9-104.9 30.21 0 57.5 12.67 76.67 33.14 23.72-4.548 46.46-13.32 66.6-25.34-7.798 24.37-24.37 44.83-46.13 57.83 21.12-2.273 41.58-8.122 60.43-16.24-14.29 20.79-32.16 39.31-52.63 54.25z"/></svg>
+                                </a>
+                                <a href="#youtube" aria-label="YouTube" title="YouTube">
+                                    <svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 576 512" fill="currentColor"><path d="M549.7 124.1c-6.281-23.65-24.79-42.28-48.28-48.6C458.8 64 288 64 288 64S117.2 64 74.63 75.49c-23.5 6.322-42 24.95-48.28 48.6-11.41 42.87-11.41 132.3-11.41 132.3s0 89.44 11.41 132.3c6.281 23.65 24.79 41.5 48.28 47.82C117.2 448 288 448 288 448s170.8 0 213.4-11.49c23.5-6.321 42-24.17 48.28-47.82 11.41-42.87 11.41-132.3 11.41-132.3s0-89.44-11.41-132.3zm-317.5 213.5V175.2l142.7 81.21-142.7 81.2z"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section">
+            <div class="container">
+                <div class="faq-header">
+                    <h2>Frequently Asked Questions</h2>
+                </div>
+                <div class="faq-items">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span class="faq-question-text">Do you work with startups and small businesses?</span>
+                            <span class="faq-toggle">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-text">Absolutely. We work with startups, small businesses, and growing brands, offering customized and affordable marketing packages.</div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span class="faq-question-text">Can you help grow my local business online?</span>
+                            <span class="faq-toggle">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-text">Definitely. We specialize in local SEO, Google Business optimization, ads, and social media marketing.</div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span class="faq-question-text">Do you provide official WhatsApp Business API?</span>
+                            <span class="faq-toggle">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-text">Yes. We provide <strong>Verified WhatsApp Business API</strong> with green tick onboarding, template approval, automation setup, and campaign management.</div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span class="faq-question-text">Do you provide automation for WhatsApp and SMS?</span>
+                            <span class="faq-toggle">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-text">Absolutely. We help set up chatbots, automated replies, campaign triggers, and customer journeys.</div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span class="faq-question-text">Can you manage Google Ads and Social Media Marketing?</span>
+                            <span class="faq-toggle">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-text">Absolutely. We plan, run, and optimize Google Ads and social media campaigns to generate leads, increase brand visibility, and improve ROI.</div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span class="faq-question-text">What is Bulk SMS and how can it help my business?</span>
+                            <span class="faq-toggle">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-text">Bulk SMS allows you to instantly send promotional or transactional messages to thousands of customers. It's perfect for offers, alerts, OTPs, and customer engagement.</div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span class="faq-question-text">Can I integrate SMS or WhatsApp with my CRM or website?</span>
+                            <span class="faq-toggle">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-text">Yes. We provide API integration with your website, CRM, mobile app, or any third-party platform.</div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span class="faq-question-text">Is my business data safe with you?</span>
+                            <span class="faq-toggle">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-text">100%. We follow strict data privacy standards and never share client information.</div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span class="faq-question-text">How long does it take to start services?</span>
+                            <span class="faq-toggle">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-text">CPaaS services like SMS, Voice, and WhatsApp usually start within 24–72 hours. Development and marketing timelines depend on project scope.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <section>
+                    <h3>Jai Ambe Digital</h3>
+                    <p>Your trusted growth partner for telecommunication and digital marketing solutions.</p>
+                </section>
+                <section>
+                    <h3>Quick Links</h3>
+                    <div class="footer-links">
+                        <a href="index.html">Home</a>
+                        <a href="about.html">About</a>
+                        <a href="index.html#services">Services</a>
+                        <a href="#contact">Contact</a>
+                    </div>
+                </section>
+                <section>
+                    <h3>Contact Info</h3>
+                    <div class="footer-links">
+                            <a href="mailto:ritulshah123@gmail.com">ritulshah123@gmail.com</a>
+                            <a href="tel:+919096935550">+91 9096935550</a>
+                        <span>India | Remote Services</span>
+                    </div>
+                </section>
+            </div>
+            <div class="footer-bottom">© <span id="year">2026</span> Jai Ambe Digital. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script>
+        const header = document.querySelector('.site-header');
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        const handleHeaderShadow = () => {
+            header.classList.toggle('scrolled', window.scrollY > 8);
+        };
+
+        window.addEventListener('scroll', handleHeaderShadow, { passive: true });
+        handleHeaderShadow();
+
+        menuToggle.addEventListener('click', () => {
+            const isOpen = navLinks.classList.toggle('open');
+            menuToggle.classList.toggle('open', isOpen);
+            menuToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        navLinks.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+                menuToggle.classList.remove('open');
+                menuToggle.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // Set footer year dynamically
+        const yearEl = document.getElementById('year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        // FAQ Toggle
+        faqItems.forEach((item) => {
+            item.querySelector('.faq-question').addEventListener('click', () => {
+                item.classList.toggle('open');
+            });
+        });
+
+        // Form submission
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you within 24 hours.');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
